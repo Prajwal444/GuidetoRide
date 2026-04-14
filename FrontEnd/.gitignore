@@ -1,2 +1,2 @@
 node_modules/ 
-.env  build/  .DS_Store  *.log  coverage/  .vscode/ 
+.env  build/  dist/  .DS_Store  *.log  coverage/  .vscode/ 
