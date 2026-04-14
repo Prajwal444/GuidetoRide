@@ -33,7 +33,8 @@ const Register = () => {
       });
 
       if (response.ok) {
-        // Registration successful, redirect to login page or show a success message
+        const responseData = await response.json();
+        alert(`Registration successful. You can log in with email: ${responseData.loginId}`);
         navigate('/login');
       } else {
         // Handle registration error
@@ -62,7 +63,7 @@ const Register = () => {
             <h1>Create Account</h1>
             <input
               type="text"
-              placeholder="Full Name"
+              placeholder="Username"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               required

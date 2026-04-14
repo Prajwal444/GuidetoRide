@@ -3,7 +3,7 @@ package com.guideride.app;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
+@SpringBootTest(classes = GuiderideApplication.class)
 class GuiderideApplicationTests {
 
 	@Test

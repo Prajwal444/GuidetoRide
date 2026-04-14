@@ -1,5 +1,34 @@
+.profile-shell {
+  max-width: 1200px;
+  margin: 110px auto 40px;
+  padding: 0 20px;
+}
+
+.profile-summary {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.profile-summary h2 {
+  margin-bottom: 16px;
+}
+
+.profile-summary p {
+  margin: 8px 0;
+}
+
+.empty-bookings {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  text-align: center;
+}
+
 .booking-container {
-  margin-top: 100px;
     display: flex;
     flex-direction: column;
     align-items: center;

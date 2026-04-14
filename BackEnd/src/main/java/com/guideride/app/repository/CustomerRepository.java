@@ -9,5 +9,6 @@ import com.guideride.app.model.Customer;
 public interface CustomerRepository extends JpaRepository<Customer,Integer> {
 
 	    Optional <Customer> findBycustName(String username);
+	    Optional<Customer> findByEmail(String email);
 	
 }

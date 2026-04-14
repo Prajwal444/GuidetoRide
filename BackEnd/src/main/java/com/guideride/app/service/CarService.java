@@ -40,6 +40,7 @@ public class CarService {
         car.setCarOwner(carDetails.getCarOwner());
         car.setCarStatus(carDetails.getCarStatus());
         car.setCarFair(carDetails.getCarFair());
+        car.setImgUrl(carDetails.getImgUrl());
 
         return carRepository.save(car);
     }

@@ -53,7 +53,7 @@ const Cars = () => {
       {availableCars.length > 0 ? (
         availableCars.map((car) => (
           <div key={car.carId} className="car_card">
-            <img src={CarPlaceholder} alt={car.carName} className="car-image" />
+            <img src={car.imgUrl || CarPlaceholder} alt={car.carName} className="car-image" />
             <div className="car-details">
               <h3>{car.carId}</h3>
               <h3 className="car-name">Car Name: {car.carName}</h3>

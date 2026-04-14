@@ -25,7 +25,7 @@ const LoginPage = () => {
         const customersResponse = await fetch('http://localhost:8080/api/customers/');
         const customersData = await customersResponse.json();
         const customers = customersData.customers;
-        const matchedCustomer = customers.find(c => c.custName === username );
+        const matchedCustomer = customers.find(c => c.custName === loginData.username || c.email === loginData.email);
 
         if (matchedCustomer) {
           localStorage.setItem('token', token);
@@ -43,7 +43,7 @@ const LoginPage = () => {
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
         <label>
-          Username:
+          Username or Email:
           <input type="text" value={username} onChange={(event) => setUsername(event.target.value)} />
         </label>
         <br />

@@ -1,13 +1,10 @@
 package com.guideride.app.service;
 
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -19,9 +16,6 @@ import com.guideride.app.model.Booking;
 import com.guideride.app.model.Customer;
 import com.guideride.app.model.Role;
 import com.guideride.app.repository.CustomerRepository;
-
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 
 @Service
 public class CustomerService implements UserDetailsService {
@@ -110,7 +104,10 @@ public class CustomerService implements UserDetailsService {
 
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-		Optional <Customer> customerOptional= customerRepository.findBycustName(username);
+		Optional<Customer> customerOptional = customerRepository.findBycustName(username);
+		if (customerOptional.isEmpty()) {
+			customerOptional = customerRepository.findByEmail(username);
+		}
 		
 		return customerOptional.orElseThrow(()-> new UsernameNotFoundException("Customer not found with custname: " + username));
 	
@@ -143,6 +140,14 @@ public class CustomerService implements UserDetailsService {
         
         customerRepository.save(customer);
     }
+
+	public Optional<Customer> findByUserNameOrEmail(String loginId) {
+		Optional<Customer> customer = customerRepository.findBycustName(loginId);
+		if (customer.isPresent()) {
+			return customer;
+		}
+		return customerRepository.findByEmail(loginId);
+	}
 	
 	
 	

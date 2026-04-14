@@ -1,0 +1,4 @@
+.metadata/
+mysql-local/
+BackEnd/*.log
+FrontEnd/*.log

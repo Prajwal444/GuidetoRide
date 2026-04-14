@@ -27,6 +27,7 @@ public class Car {
     private String carOwner;
     private String carStatus;
     private Double carFair;
+    private String imgUrl;
 
     @OneToMany(mappedBy = "car", cascade = CascadeType.ALL)
     private List<Booking> bookings = new ArrayList<>();
@@ -85,6 +86,14 @@ public class Car {
         this.carFair = carFair;
     }
 
+    public String getImgUrl() {
+        return imgUrl;
+    }
+
+    public void setImgUrl(String imgUrl) {
+        this.imgUrl = imgUrl;
+    }
+
     public List<Booking> getBookings() {
         return bookings;
     }
@@ -111,6 +120,7 @@ public class Car {
                 ", carOwner='" + carOwner + '\'' +
                 ", carStatus='" + carStatus + '\'' +
                 ", carFair=" + carFair +
+                ", imgUrl='" + imgUrl + '\'' +
                 ", bookings=" + bookings +
                // ", trips=" + trips +
                 '}';

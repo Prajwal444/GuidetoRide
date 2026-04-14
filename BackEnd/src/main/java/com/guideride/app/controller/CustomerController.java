@@ -191,9 +191,11 @@ public class CustomerController {
                       "Best regards,\nThe GuideRide Team";
         // Send email
         emailService.sendRegistrationEmail(customer.getEmail(), subject, text);
-        
+       
        HashMap<String,String> body=new HashMap<>();
        body.put(ResponseKey.MESSAGE, ResponseMessage.CUSTOMER_REGISTERED);
+       body.put("username", customer.getCustName());
+       body.put("loginId", customer.getEmail());
        return new ResponseEntity<>(body,HttpStatus.OK);
     }
    
@@ -225,20 +227,28 @@ public class CustomerController {
         HashMap<String, Object> body = new HashMap<>(); // Changed to Object to support multiple types of values
 
         try {
+            String loginId = customer.getCustName();
+            Optional<Customer> customerOptional = customerService.findByUserNameOrEmail(loginId);
+            if (customerOptional.isEmpty()) {
+                body.put(ResponseKey.MESSAGE, ResponseMessage.INVALID_CREDENTIALS);
+                return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+            }
+
+            Customer matchedCustomer = customerOptional.get();
             // Authenticate the user
             UsernamePasswordAuthenticationToken authentication =
-                    new UsernamePasswordAuthenticationToken(customer.getCustName(), customer.getPassword());
+                    new UsernamePasswordAuthenticationToken(matchedCustomer.getCustName(), customer.getPassword());
             authenticationManager.authenticate(authentication);
 
-            // Load the authenticated customer's details using the loadUserByUsername method
-            Customer authenticatedCustomer = (Customer) customerService.loadUserByUsername(customer.getCustName());
-
             // Generate token using the full customer object
-            String token = jwtService.generateToken(authenticatedCustomer);
+            String token = jwtService.generateToken(matchedCustomer);
 
             // Add token and role to the response body
             body.put(ResponseKey.TOKEN, token);
-            body.put("role", authenticatedCustomer.getRole().name()); // Add the role to the response
+            body.put("role", matchedCustomer.getRole().name());
+            body.put("username", matchedCustomer.getCustName());
+            body.put("email", matchedCustomer.getEmail());
+            body.put("customerId", matchedCustomer.getCustId());
 
             return new ResponseEntity<>(body, HttpStatus.OK);
 

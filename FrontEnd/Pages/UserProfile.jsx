@@ -1,25 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import '../CssFiles/UserProfile.css';
+import CarPlaceholder from '../Assets/tripLogo.png';
 
 const UserProfile = () => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [paid,setPaid]=useState("pay");
-  const user = localStorage.getItem('user'); // Replace 'user' with the actual key if different
-  if (!user) {
-    setError('User not found in local storage');
-    return;
-  }
-
-  const parsedUser = JSON.parse(user); // Assuming user data is stored as a JSON string
-  const userId = parsedUser.custId; // Replace 'custId' with the correct field name if different
+  const user = localStorage.getItem('user');
+  const parsedUser = user ? JSON.parse(user) : null;
+  const userId = parsedUser?.custId;
 
   useEffect(() => {
+    if (!parsedUser || !userId) {
+      setError('User not found. Please log in again.');
+      setLoading(false);
+      return;
+    }
+
     const fetchBookings = async () => {
       try {
-        const bookingsResponse = await axios.get(`http://localhost:8080/api/bookings/customer/${userId}`); // Fetch bookings for the user
+        const bookingsResponse = await axios.get(`http://localhost:8080/api/bookings/customer/${userId}`);
         setBookings(bookingsResponse.data);
       } catch (err) {
         setError('Error fetching bookings');
@@ -29,7 +31,7 @@ const UserProfile = () => {
     };
 
     fetchBookings();
-  }, [userId]);
+  }, [userId, parsedUser]);
 
   const handlePayment = async (bookingId, totalFair) => {
     const options = {
@@ -68,11 +70,27 @@ const UserProfile = () => {
     rzp.open();
   };
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) return <div className="profile-shell"><p>Loading...</p></div>;
+  if (error) return <div className="profile-shell"><p>{error}</p></div>;
 
   return (
-    <div className="booking-container">
+    <div className="profile-shell">
+      <div className="profile-summary">
+        <h2>User Profile</h2>
+        <p><strong>Username:</strong> {parsedUser.custName}</p>
+        <p><strong>Email:</strong> {parsedUser.email}</p>
+        <p><strong>Phone:</strong> {parsedUser.cNum}</p>
+        <p><strong>Date of Birth:</strong> {parsedUser.dob}</p>
+        <p><strong>Role:</strong> {parsedUser.role}</p>
+      </div>
+
+      {bookings.length === 0 ? (
+        <div className="empty-bookings">
+          <h3>No bookings yet</h3>
+          <p>Your account is working, but there are no trip bookings linked to this user yet.</p>
+        </div>
+      ) : (
+        <div className="booking-container">
       {bookings.map((booking) => {
         const billDetails = {
           carFair: booking.car.carFair,
@@ -85,7 +103,7 @@ const UserProfile = () => {
           <div key={booking.id} className="booking-card">
             <div className='up'>
               <div className="car-details">
-                <img src={booking.car.imgUrl} alt="Car" className="car-image" />
+                <img src={booking.car.imgUrl || CarPlaceholder} alt="Car" className="car-image" />
                 <div className="carinfo">
                   <h3>Car Details</h3>
                   <p><strong>Name:</strong> {booking.car.carName}</p>
@@ -126,6 +144,8 @@ const UserProfile = () => {
           </div>
         );
       })}
+        </div>
+      )}
     </div>
   );
 };

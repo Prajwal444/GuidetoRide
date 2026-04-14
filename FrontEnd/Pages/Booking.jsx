@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import '../CssFiles/Booking.css'; // Import the CSS file for styling
+import CarPlaceholder from '../Assets/tripLogo.png';
 
 const Booking = () => {
   const location = useLocation();
@@ -145,7 +146,7 @@ const Booking = () => {
           <h2>Selected Car</h2>
           <div className="car-details">
             <img 
-              src={selectedCar.image || 'path/to/default-car-image.png'} 
+              src={selectedCar.imgUrl || CarPlaceholder} 
               alt={selectedCar.carName} 
               className="car-image" 
             />
